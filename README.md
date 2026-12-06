@@ -6,7 +6,7 @@
 
 A [Manus](https://manus.im) skill that audits your Google Ads search campaigns and returns a structured optimization report — **no CSV exports, no manual work**. The skill pulls data straight from your ad account via the native Google Ads connector, applies a 5-principle analysis methodology with a 10-pattern diagnosis catalog, and delivers a verdict: what to fix now (1–2 actions), what to postpone, what to watch.
 
-> **Note:** the skill's working language is Russian (built for RU-speaking business owners). This repo's documentation is in English for GitHub discoverability.
+> **Note:** at the start the skill asks, in English, which language you are comfortable communicating in, then talks with you and writes the whole report in that language. This README is in English.
 
 ## Table of Contents
 
@@ -42,9 +42,10 @@ In any Manus chat, run:
 ```
 
 The skill will:
-1. Pull data from your connected Google Ads account (campaigns, keywords, devices, geo, day of week, hour of day, audiences, demographics, ads) — last 30 days + previous 30 for trend context.
-2. Ask two short questions if needed (your niche, your acceptable cost per lead) — or work with a stated caveat.
-3. Return a structured 8-block report as a single file: context → data readiness → key observations → cross-report patterns → **actions for now (max 2)** → deferred → watch list → check-in schedule.
+1. Ask, in English, which language you are comfortable communicating in, then continue in that language (any language you name).
+2. Pull data from your connected Google Ads account (campaigns, keywords, devices, geo, day of week, hour of day, audiences, demographics, ads) — last 30 days + previous 30 for trend context.
+3. Ask two short questions if needed (your niche, your acceptable cost per lead) — or work with a stated caveat.
+4. Return a structured 8-block report as a single file, in the language you chose: context → data readiness → key observations → cross-report patterns → **actions for now (max 2)** → deferred → watch list → check-in schedule.
 
 ## What you get
 
@@ -57,15 +58,16 @@ The skill will:
 
 The skill follows a fixed protocol (`skills/google-ads-otchet/SKILL.md`):
 
-1. **Connector check** — Google Ads connector must be linked.
-2. **Intake** — niche + acceptable CPL/CPA (2 questions, skippable with caveat).
-3. **Data pull** — via the connector, 30+30 days, 9 report slices (`references/data-queries.md`).
-4. **Readiness check** — ready / partial / deferred per slice.
-5. **Analysis** — 5 methodological principles (`references/principles.md`).
-6. **Pattern matching** — 10-pattern diagnosis catalog (`references/diagnosis-catalog.md`).
-7. **Cross-slice synthesis** — device × hour, geo × device, keyword × geo, etc. (materiality + reinforcement + stability filters).
-8. **Pareto selection** — rank by monetary weight, max 2 actions now, rest deferred; safety checks (`references/restrictions.md`).
-9. **Report** — 8-block template (`references/report-template.md`).
+1. **Language** — one question in English: which language you are comfortable communicating in. The conversation and the whole report then use that language. If the answer is unclear, the skill uses the language you are already writing in (English if that cannot be told either) and says which language it chose.
+2. **Connector check** — Google Ads connector must be linked.
+3. **Intake** — niche + acceptable CPL/CPA (2 questions, skippable with caveat).
+4. **Data pull** — via the connector, 30+30 days, 9 report slices (`references/data-queries.md`).
+5. **Readiness check** — ready / partial / deferred per slice.
+6. **Analysis** — 5 methodological principles (`references/principles.md`).
+7. **Pattern matching** — 10-pattern diagnosis catalog (`references/diagnosis-catalog.md`).
+8. **Cross-slice synthesis** — device × hour, geo × device, keyword × geo, etc. (materiality + reinforcement + stability filters).
+9. **Pareto selection** — rank by monetary weight, max 2 actions now, rest deferred; safety checks (`references/restrictions.md`).
+10. **Report** — 8-block template (`references/report-template.md`), written in the chosen language.
 
 ## Repository structure
 
@@ -73,8 +75,8 @@ The skill follows a fixed protocol (`skills/google-ads-otchet/SKILL.md`):
 manus-google-ads-otchet/
 ├── README.md
 ├── LICENSE                      # MIT
-├── SKILL.md                      # skill playbook (Russian) — must be at repo root for Manus import
-├── references/                   # methodology (Russian)
+├── SKILL.md                      # skill playbook (instruction text in Russian) — must be at repo root for Manus import
+├── references/                   # methodology (instruction text in Russian)
 │   ├── principles.md             # 5 analysis principles
 │   ├── diagnosis-catalog.md      # 10 diagnostic patterns
 │   ├── restrictions.md           # hard scope limits
@@ -101,7 +103,7 @@ No. The skill pulls everything itself through the native Google Ads connector. T
 It's in Beta and rolling out gradually. If it's missing for you, wait for the rollout — the skill will pick it up as soon as the connector appears.
 
 **Which language does the report come in?**
-Russian. The skill is built for RU-speaking business owners.
+The language you choose. At the very start the skill asks, in English: "Which language are you comfortable communicating in?" It then talks with you and writes the whole report in that language — any language you name. If you do not answer clearly, it continues in the language you are already writing in (English if that cannot be told either) and tells you which language it chose and why.
 
 **Can it rewrite my ads or suggest keywords?**
 No — deliberately. The protocol forbids ad copywriting, keyword suggestions, site audits and account restructuring. It diagnoses and prescribes within a tight, safe scope.
